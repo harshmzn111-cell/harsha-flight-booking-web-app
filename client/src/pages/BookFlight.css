@@ -1,0 +1,59 @@
+.book-flight-container {
+  max-width: 540px;
+  background: #161b22;
+  margin: 100px auto;
+  padding: 2rem;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  text-align: center;
+  border: 1px solid #30363d;
+}
+
+h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #58a6ff;
+}
+
+.flight-summary {
+  margin-bottom: 1.5rem;
+  text-align: left;
+  font-size: 1rem;
+  color: #c9d1d9;
+  line-height: 1.6;
+}
+
+.booking-form input {
+  width: 100%;
+  margin: 0.6rem 0;
+  padding: 0.95rem;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #010409;
+  color: #c9d1d9;
+}
+
+.booking-form button {
+  margin-top: 1rem;
+  padding: 0.95rem 1.5rem;
+  background: #2da44e;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.booking-form button:hover {
+  background: #238636;
+}
+
+.no-flight-msg {
+  margin: 120px auto;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #f85149;
+}
