@@ -17,10 +17,21 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        alert('Please enter a valid email address');
+        return;
+      }
+
+      if (formData.password.length < 6) {
+        alert('Password must be at least 6 characters');
+        return;
+      }
     
       const res = await axios.post(`${backendURL}/api/auth/register`, formData);
-      alert('Registration successful!');
-      navigate('/dashboard');
+      alert('Registration successful! Please log in.');
+      navigate('/login');
     } catch (err) {
       alert(err.response?.data?.msg || 'Registration failed');
       console.error('Registration error:', err.message);

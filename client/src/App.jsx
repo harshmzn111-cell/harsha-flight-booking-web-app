@@ -3,6 +3,8 @@ import Navbar from './components/Navbar';
 import HeroSearch from './components/HeroSearch';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 import Dashboard from './pages/Dashboard';
 import SearchResults from './pages/SearchResults';
 import BookFlight from './pages/BookFlight';
@@ -16,6 +18,8 @@ function App() {
         <Route path="/" element={<HeroSearch />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/results" element={<SearchResults />} />
         <Route path="/book" element={<BookFlight />} />

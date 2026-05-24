@@ -1,5 +1,6 @@
 const express = require('express');
 const axios = require('axios');
+const { GoogleGenerativeAI } = require('@google/generative-ai');
 const router = express.Router();
 require('dotenv').config();
 
@@ -35,37 +36,61 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ error: 'Message is required' });
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const geminiKey = process.env.GEMINI_API_KEY;
 
-  if (!apiKey) {
-    return res.json({ reply: fallbackReply(message), note: 'OPENAI_API_KEY not configured; answer is from fallback mode.' });
+  if (!geminiKey) {
+    return res.json({ reply: fallbackReply(message), source: 'fallback', note: 'GEMINI_API_KEY not configured' });
   }
 
   try {
-    const response = await axios.post(
-      'https://api.openai.com/v1/chat/completions',
-      {
-        model: 'gpt-3.5-turbo',
-        messages: [
-          { role: 'system', content: 'You are an AI assistant for a flight booking web app called harsha flights. Answer in a helpful and concise way.' },
-          { role: 'user', content: message }
-        ],
-        max_tokens: 250,
-        temperature: 0.7
-      },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey}`
-        }
-      }
-    );
+    const genAI = new GoogleGenerativeAI(geminiKey);
+    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-pro' });
 
-    const reply = response.data.choices?.[0]?.message?.content?.trim() || fallbackReply(message);
-    return res.json({ reply });
+    const systemPrompt = 'You are an AI assistant for a flight booking web app called harsha flights. Answer in a helpful and concise way (max 2-3 sentences). Help users with: flight search, booking guidance, dashboard help, and app navigation.';
+    
+    const fullMessage = `${systemPrompt}\n\nUser: ${message}`;
+
+    const result = await model.generateContent(fullMessage);
+    
+    const reply = result.response.text() || fallbackReply(message);
+    console.log(`[Gemini Response] User: "${message.substring(0, 50)}..." | Reply: "${reply.substring(0, 50)}..."`);
+    
+    return res.json({ reply, source: 'gemini' });
   } catch (error) {
-    console.error('OpenAI chat error:', error.response?.data || error.message);
-    return res.json({ reply: fallbackReply(message) });
+    console.error('Gemini chat error:', error.message);
+    
+    // Fallback to OpenAI if Gemini fails
+    const openaiKey = process.env.OPENAI_API_KEY;
+    if (openaiKey) {
+      try {
+        const response = await axios.post(
+          'https://api.openai.com/v1/chat/completions',
+          {
+            model: 'gpt-3.5-turbo',
+            messages: [
+              { role: 'system', content: 'You are an AI assistant for a flight booking web app called harsha flights. Answer in a helpful and concise way.' },
+              { role: 'user', content: message }
+            ],
+            max_tokens: 250,
+            temperature: 0.7
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${openaiKey}`
+            }
+          }
+        );
+
+        const reply = response.data.choices?.[0]?.message?.content?.trim() || fallbackReply(message);
+        console.log('[OpenAI Fallback] Gemini failed, using OpenAI instead');
+        return res.json({ reply, source: 'openai-fallback' });
+      } catch (openaiError) {
+        console.error('OpenAI fallback error:', openaiError.message);
+      }
+    }
+
+    return res.json({ reply: fallbackReply(message), source: 'fallback' });
   }
 });
 
