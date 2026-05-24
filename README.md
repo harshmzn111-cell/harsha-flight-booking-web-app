@@ -14,7 +14,7 @@ A responsive full-stack web application styled like GitHub's dark interface, bui
 
 | Frontend (React + Vite) | Backend (Node + Express) |
 |-------------------------|--------------------------|
-| 🌐 [Vercel URL](https://flight-booking-app-full-stack-proje.vercel.app/) | 🛠️ [Render URL](https://flight-booking-app-full-stack-project.onrender.com) |
+| 
 
 ---
 
@@ -139,17 +139,17 @@ RAPIDAPI_KEY=your-rapidapi-key
 ## 📄 License
 
 This project is open-source under MIT License.  
-© 2025 Mukundha S.
+© 2026 Harsh singh .
 
 ---
 
 ## 🧑‍💻 Developer Info
 
-Mukundha S.
+harsh singh.
 
-Email: mukundhasuresh@gmail.com
+Email: harshmzn111@gmail.com
 
-GitHub: https://github.com/mukundhasuresh
+GitHub: https://github.com
 
 
 ---
